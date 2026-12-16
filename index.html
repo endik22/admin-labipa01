@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Smart Body Composition Analyzer - Lab IPA MTs Almaarif 01 Singosari</title>
+  <title>BIO-SCANNER PRO // Smart Body Composition Analyzer</title>
   <style>
     :root {
       --bg-deep: #060B14;
-      --bg-panel: rgba(13, 22, 38, 0.85);
-      --bg-card: rgba(18, 31, 54, 0.72);
+      --bg-panel: rgba(13, 22, 38, 0.88);
+      --bg-card: rgba(18, 31, 54, 0.75);
       --neon-cyan: #00F0FF;
       --neon-emerald: #00FFA3;
       --neon-purple: #8A2BE2;
@@ -44,6 +44,7 @@
       margin: 0 auto;
     }
 
+    /* Header */
     header {
       background: var(--bg-panel);
       backdrop-filter: blur(12px);
@@ -96,7 +97,7 @@
     .header-badges {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
@@ -104,9 +105,9 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 8px 16px;
+      padding: 8px 14px;
       border-radius: 50px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.12);
@@ -131,9 +132,21 @@
       box-shadow: 0 0 10px var(--neon-emerald);
     }
 
+    .status-pill.monitor-on {
+      border-color: var(--neon-amber);
+      color: var(--neon-amber);
+      background: rgba(255, 184, 0, 0.1);
+    }
+
+    .status-pill.monitor-on .dot {
+      background-color: var(--neon-amber);
+      box-shadow: 0 0 10px var(--neon-amber);
+    }
+
+    /* Layout Grid */
     .main-grid {
       display: grid;
-      grid-template-columns: 350px 1fr;
+      grid-template-columns: 360px 1fr;
       gap: 24px;
     }
 
@@ -153,12 +166,12 @@
     }
 
     .panel-title {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 700;
       color: var(--neon-cyan);
       text-transform: uppercase;
       letter-spacing: 1px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       padding-bottom: 10px;
       border-bottom: 1px solid rgba(0, 240, 255, 0.18);
       display: flex;
@@ -167,7 +180,7 @@
     }
 
     .form-group {
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .form-group label {
@@ -175,18 +188,17 @@
       font-size: 0.82rem;
       font-weight: 600;
       color: var(--text-secondary);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .form-group input, .form-group select {
       width: 100%;
-      padding: 11px 14px;
-      background: rgba(6, 11, 20, 0.8);
+      padding: 10px 14px;
+      background: rgba(6, 11, 20, 0.85);
       border: 1px solid rgba(0, 240, 255, 0.25);
       border-radius: 10px;
       color: var(--text-primary);
       font-size: 0.95rem;
-      transition: all 0.2s;
     }
 
     .form-group input:focus, .form-group select:focus {
@@ -205,9 +217,9 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       color: var(--text-secondary);
-      margin: 14px 0;
+      margin: 10px 0;
       cursor: pointer;
     }
 
@@ -217,12 +229,13 @@
       height: 16px;
     }
 
+    /* Buttons */
     .btn {
       width: 100%;
-      padding: 12px 16px;
+      padding: 12px 14px;
       border: none;
       border-radius: 10px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.25s;
@@ -230,41 +243,45 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      letter-spacing: 0.3px;
+      margin-top: 9px;
     }
 
     .btn-cyber {
       background: linear-gradient(135deg, #00C6FF, #0072FF);
       color: #FFFFFF;
-      box-shadow: 0 0 18px rgba(0, 198, 255, 0.35);
+      box-shadow: 0 0 16px rgba(0, 198, 255, 0.35);
     }
 
     .btn-cyber:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 0 25px rgba(0, 240, 255, 0.6);
+      box-shadow: 0 0 24px rgba(0, 240, 255, 0.65);
+    }
+
+    .btn-reset {
+      background: linear-gradient(135deg, #FF8C00, #FF3B5C);
+      color: #FFFFFF;
+      box-shadow: 0 0 14px rgba(255, 59, 92, 0.3);
+    }
+
+    .btn-reset:hover {
+      box-shadow: 0 0 22px rgba(255, 59, 92, 0.6);
     }
 
     .btn-emerald {
       background: linear-gradient(135deg, #00D285, #009E60);
       color: #04130D;
-      margin-top: 10px;
-    }
-
-    .btn-emerald:hover {
-      box-shadow: 0 0 20px rgba(0, 255, 163, 0.45);
     }
 
     .btn-outline {
       background: rgba(0, 240, 255, 0.08);
       border: 1px solid rgba(0, 240, 255, 0.35);
       color: var(--neon-cyan);
-      margin-top: 10px;
     }
 
     .btn-outline:hover {
       background: rgba(0, 240, 255, 0.16);
     }
 
+    /* Hero Cards */
     .scanner-grid {
       display: grid;
       grid-template-columns: 1.2fr 1fr 1fr;
@@ -279,33 +296,25 @@
     }
 
     .hero-box {
-      background: linear-gradient(145deg, rgba(0, 240, 255, 0.12), rgba(13, 22, 38, 0.9));
+      background: linear-gradient(145deg, rgba(0, 240, 255, 0.12), rgba(13, 22, 38, 0.92));
       border: 1px solid rgba(0, 240, 255, 0.4);
       border-radius: 16px;
       padding: 20px;
       text-align: center;
       position: relative;
       overflow: hidden;
+      transition: all 0.3s;
     }
 
-    .hero-box::before {
-      content: "";
-      position: absolute;
-      top: 0; left: -100%;
-      width: 50%; height: 2px;
-      background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
-      animation: scanline 3s linear infinite;
-    }
-
-    @keyframes scanline {
-      0% { left: -100%; }
-      100% { left: 200%; }
+    .hero-box.locked-state {
+      border-color: var(--neon-emerald);
+      box-shadow: 0 0 22px rgba(0, 255, 163, 0.25);
     }
 
     .hero-label {
       font-size: 0.78rem;
       text-transform: uppercase;
-      letter-spacing: 1.4px;
+      letter-spacing: 1.3px;
       color: var(--neon-cyan);
     }
 
@@ -323,7 +332,7 @@
     }
 
     .age-box {
-      background: linear-gradient(145deg, rgba(0, 255, 163, 0.1), rgba(13, 22, 38, 0.9));
+      background: linear-gradient(145deg, rgba(0, 255, 163, 0.1), rgba(13, 22, 38, 0.92));
       border: 1px solid rgba(0, 255, 163, 0.35);
       border-radius: 16px;
       padding: 20px;
@@ -337,11 +346,10 @@
     .age-box .hero-value {
       font-size: 2.6rem;
       color: var(--neon-emerald);
-      text-shadow: 0 0 18px rgba(0, 255, 163, 0.35);
     }
 
     .score-box {
-      background: linear-gradient(145deg, rgba(138, 43, 226, 0.16), rgba(13, 22, 38, 0.9));
+      background: linear-gradient(145deg, rgba(138, 43, 226, 0.16), rgba(13, 22, 38, 0.92));
       border: 1px solid rgba(178, 102, 255, 0.4);
       border-radius: 16px;
       padding: 20px;
@@ -355,9 +363,9 @@
     .score-box .hero-value {
       font-size: 2.6rem;
       color: #FFFFFF;
-      text-shadow: 0 0 18px rgba(178, 102, 255, 0.5);
     }
 
+    /* 6 Metrics */
     .metrics-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -376,11 +384,6 @@
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 14px;
       padding: 15px;
-      transition: border-color 0.2s;
-    }
-
-    .m-card:hover {
-      border-color: var(--neon-cyan);
     }
 
     .m-card .m-title {
@@ -406,11 +409,12 @@
       color: var(--neon-cyan);
     }
 
+    /* Insights Grid */
     .insights-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 18px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     @media (max-width: 780px) {
@@ -452,7 +456,7 @@
     }
 
     .matrix-cell.active-type {
-      background: rgba(0, 255, 163, 0.18);
+      background: rgba(0, 255, 163, 0.2);
       border-color: var(--neon-emerald);
       color: #FFFFFF;
       font-weight: 700;
@@ -477,23 +481,24 @@
       color: #DCE6F5;
     }
 
+    /* Leaderboard */
     .leaderboard-box {
-      margin-top: 20px;
+      margin-top: 18px;
       background: rgba(6, 11, 20, 0.65);
       border: 1px solid rgba(0, 240, 255, 0.2);
       border-radius: 14px;
-      padding: 16px;
+      padding: 14px;
     }
 
     .lb-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .lb-header h3 {
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       color: var(--neon-amber);
       text-transform: uppercase;
       letter-spacing: 0.6px;
@@ -512,52 +517,52 @@
     table.lb-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
     }
 
     table.lb-table th {
       text-align: left;
       color: var(--text-secondary);
-      padding: 8px;
+      padding: 7px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     table.lb-table td {
-      padding: 8px;
+      padding: 7px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     }
 
     .rank-badge {
       display: inline-block;
-      width: 22px;
-      height: 22px;
-      line-height: 22px;
+      width: 21px;
+      height: 21px;
+      line-height: 21px;
       text-align: center;
       border-radius: 50%;
       font-weight: 800;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       background: rgba(255, 184, 0, 0.2);
       color: var(--neon-amber);
     }
 
     .console-log {
-      margin-top: 16px;
+      margin-top: 14px;
       background: #03060C;
       border: 1px solid rgba(0, 240, 255, 0.15);
       color: #4CE89E;
       font-family: 'Consolas', monospace;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       padding: 10px 12px;
       border-radius: 10px;
-      max-height: 115px;
+      max-height: 110px;
       overflow-y: auto;
     }
 
     .toast {
-      margin-top: 12px;
+      margin-top: 10px;
       padding: 10px 12px;
       border-radius: 8px;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       font-weight: 600;
       display: none;
     }
@@ -585,6 +590,10 @@
     </div>
 
     <div class="header-badges">
+      <div id="monitorBadge" class="status-pill monitor-on">
+        <span class="dot"></span>
+        <span id="monitorStatusText">Live Sync: ON (3d)</span>
+      </div>
       <div id="dbStatusBadge" class="status-pill active">
         <span class="dot"></span>
         <span id="dbStatusText">Cloud Database Siap</span>
@@ -597,6 +606,7 @@
   </header>
 
   <div class="main-grid">
+    <!-- Panel Kiri -->
     <div class="panel">
       <div class="panel-title">
         <span>01 // Data Subjek</span>
@@ -605,7 +615,7 @@
 
       <div class="form-group">
         <label for="userName">Nama Lengkap / Pengunjung</label>
-        <input type="text" id="userName" placeholder="Ketik nama Anda..." value="Pengunjung 01">
+        <input type="text" id="userName" placeholder="Ketik nama pengunjung..." value="Pengunjung 01">
       </div>
 
       <div class="row-2">
@@ -629,11 +639,20 @@
 
       <label class="checkbox-row">
         <input type="checkbox" id="autoSyncSheets" checked>
-        <span>Sinkronisasi otomatis ke Google Sheets saat berat stabil</span>
+        <span>Kirim otomatis ke Google Sheets saat terkunci</span>
+      </label>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="autoRefreshMonitor" checked>
+        <span>Mode Display Laptop (Auto-Refresh 3 detik)</span>
       </label>
 
       <button id="btnScanBroadcast" class="btn btn-cyber">
-        Aktifkan Radar Timbangan (Mode OKOK)
+        Aktifkan Radar Timbangan (HP Android)
+      </button>
+
+      <button type="button" id="btnResetSession" class="btn btn-reset">
+        Reset Sesi (Pengunjung Berikutnya)
       </button>
 
       <button id="btnSimulate" class="btn btn-outline">
@@ -650,6 +669,7 @@
 
       <div id="toastMsg" class="toast"></div>
 
+      <!-- Leaderboard Top 5 -->
       <div class="leaderboard-box">
         <div class="lb-header">
           <h3>Top 5 Skor Bugar Hari Ini</h3>
@@ -673,14 +693,15 @@
       </div>
     </div>
 
+    <!-- Panel Kanan -->
     <div class="panel">
       <div class="panel-title">
         <span>02 // Telemetri Komposisi Tubuh</span>
-        <span style="font-size:0.75rem; color:var(--text-secondary);" id="lockStatusText">STATUS: MENUNGGU SINYAL TIMBANGAN</span>
+        <span style="font-size:0.75rem; color:var(--neon-cyan);" id="lockStatusText">STATUS: MENUNGGU SINYAL TIMBANGAN</span>
       </div>
 
       <div class="scanner-grid">
-        <div class="hero-box">
+        <div class="hero-box" id="weightHeroBox">
           <div class="hero-label">Berat Badan Terukur</div>
           <div class="hero-value"><span id="dispWeight">0.00</span> <small style="font-size:1.1rem">kg</small></div>
           <div class="hero-sub">Impedansi: <strong id="dispImpedance" style="color:var(--neon-cyan)">0</strong> &Omega; | Ideal: <strong id="dispIdealWeight">-</strong> kg</div>
@@ -756,14 +777,14 @@
         <div class="sub-panel">
           <h3>Fakta Sains Tubuh Anda Hari Ini</h3>
           <ul class="fact-list" id="funFactsList">
-            <li>Klik <strong>Aktifkan Radar Timbangan (Mode OKOK)</strong>, lalu naiklah ke timbangan tanpa alas kaki.</li>
-            <li>Timbangan OKOK memancarkan sinyal berat &amp; impedansi tanpa perlu pairing; radar web akan menangkapnya otomatis.</li>
+            <li>Di HP Android: ketuk <strong>Aktifkan Radar Timbangan</strong>, lalu berdiri tanpa alas kaki di atas timbangan hingga hasil terkunci otomatis.</li>
+            <li>Di Laptop Display: biarkan <strong>Mode Display Laptop (Auto-Refresh 3 detik)</strong> aktif untuk memantau peringkat &amp; data masuk secara langsung.</li>
           </ul>
         </div>
       </div>
 
       <div class="console-log" id="debugLog">
-        [SYS-INIT] Radar BLE Broadcast &amp; Cloud Sync Apps Script siap. Pastikan flag chrome://flags/#enable-experimental-web-platform-features aktif.
+        [SYS-INIT] Sistem Auto-Lock OKOK + Auto-Refresh Display 3 detik siap digunakan.
       </div>
     </div>
   </div>
@@ -778,6 +799,12 @@
   let lastSavedSignature = "";
   let bleScanInstance = null;
 
+  // State Pengunci Pengukuran (Auto-Lock)
+  let isSessionLocked = false;
+  let weightHistory = [];
+  let monitorInterval = null;
+  let lastKnownTotalData = -1;
+
   function logDebug(msg) {
     const el = document.getElementById('debugLog');
     const time = new Date().toLocaleTimeString('id-ID');
@@ -789,23 +816,79 @@
     const toast = document.getElementById('toastMsg');
     toast.textContent = msg;
     toast.className = `toast show ${isError ? 'err' : 'ok'}`;
-    setTimeout(() => toast.classList.remove('show'), 5500);
+    setTimeout(() => toast.classList.remove('show'), 4500);
   }
 
+  // Inisialisasi saat halaman dibuka
   window.addEventListener('DOMContentLoaded', () => {
     fetchLeaderboard();
+    startAutoRefreshMonitor();
   });
 
-  // 1. Mode Radar BLE Advertisement (Khusus Timbangan Broadcast OKOK / Company ID 0x1BC0)
+  // Pengaturan Auto-Refresh 3 Detik untuk Layar Display Laptop
+  const autoRefreshCheckbox = document.getElementById('autoRefreshMonitor');
+  autoRefreshCheckbox.addEventListener('change', () => {
+    if (autoRefreshCheckbox.checked) {
+      startAutoRefreshMonitor();
+      document.getElementById('monitorBadge').classList.add('monitor-on');
+      document.getElementById('monitorStatusText').textContent = 'Live Sync: ON (3d)';
+    } else {
+      stopAutoRefreshMonitor();
+      document.getElementById('monitorBadge').classList.remove('monitor-on');
+      document.getElementById('monitorStatusText').textContent = 'Live Sync: OFF';
+    }
+  });
+
+  function startAutoRefreshMonitor() {
+    stopAutoRefreshMonitor();
+    monitorInterval = setInterval(() => {
+      if (autoRefreshCheckbox.checked) {
+        fetchLeaderboard(true);
+      }
+    }, 3000);
+  }
+
+  function stopAutoRefreshMonitor() {
+    if (monitorInterval) {
+      clearInterval(monitorInterval);
+      monitorInterval = null;
+    }
+  }
+
+  // Tombol Reset Sesi untuk Pengunjung Berikutnya
+  function resetMeasurementSession() {
+    isSessionLocked = false;
+    weightHistory = [];
+    lastSavedSignature = "";
+    latestData = null;
+
+    document.getElementById('weightHeroBox').classList.remove('locked-state');
+    document.getElementById('lockStatusText').textContent = 'STATUS: SIAP MENGUKUR SUBJEK BARU';
+    document.getElementById('lockStatusText').style.color = 'var(--neon-cyan)';
+    document.getElementById('dispWeight').textContent = '0.00';
+    document.getElementById('dispImpedance').textContent = '0';
+    document.getElementById('dispMetabolicAge').textContent = '--';
+    document.getElementById('dispBodyScore').textContent = '--';
+    document.getElementById('dispAgeDiff').textContent = 'Bandingkan dengan usia asli';
+    document.getElementById('dispWeightControl').textContent = 'Target Kontrol: - kg';
+
+    document.querySelectorAll('.matrix-cell').forEach(c => c.classList.remove('active-type'));
+    logDebug('Sesi pengukuran direset. Menunggu pengunjung berikutnya naik ke timbangan...');
+    showToast('Sesi direset! Silakan isi nama & naik ke timbangan.');
+  }
+
+  document.getElementById('btnResetSession').addEventListener('click', resetMeasurementSession);
+
+  // 1. Aktifkan Radar BLE Advertisement (HP Android)
   document.getElementById('btnScanBroadcast').addEventListener('click', async () => {
     if (!navigator.bluetooth) {
-      showToast('Browser tidak mendukung Web Bluetooth. Gunakan Chrome/Edge.', true);
+      showToast('Browser tidak mendukung Web Bluetooth. Gunakan Google Chrome.', true);
       return;
     }
 
     if (!navigator.bluetooth.requestLEScan) {
-      showToast('Aktifkan dulu flag: chrome://flags/#enable-experimental-web-platform-features di Chrome lalu Relaunch!', true);
-      logDebug('ERROR: requestLEScan belum aktif. Buka chrome://flags/#enable-experimental-web-platform-features -> Enabled.');
+      showToast('Aktifkan flag chrome://flags/#enable-experimental-web-platform-features di Chrome lalu Relaunch!', true);
+      logDebug('ERROR: requestLEScan belum aktif. Aktifkan flag eksperimental Chrome.');
       return;
     }
 
@@ -814,7 +897,7 @@
         bleScanInstance.stop();
       }
 
-      logDebug('Mengaktifkan Radar BLE Advertisement (menangkap siaran OKOK tanpa pairing)...');
+      logDebug('Mengaktifkan Radar BLE Advertisement (OKOK Mode)...');
       bleScanInstance = await navigator.bluetooth.requestLEScan({
         acceptAllAdvertisements: true
       });
@@ -830,8 +913,10 @@
     }
   });
 
-  // 2. Decoder Paket Siaran Manufacturer Data OKOK (Company ID 0x1BC0 / 7104)
+  // 2. Decoder & Auto-Lock Paket Siaran OKOK (0x1BC0)
   function handleAdvertisementPacket(event) {
+    // Abaikan paket baru jika sesi pengunjung saat ini sudah terkunci
+    if (isSessionLocked) return;
     if (!event.manufacturerData) return;
 
     event.manufacturerData.forEach((dataView, companyId) => {
@@ -841,18 +926,13 @@
         hexArr.push(dataView.getUint8(i).toString(16).padStart(2, '0'));
       }
 
-      // Filter paket khusus timbangan OKOK (Company ID 0x1bc0 = 7104, atau panjang 13 byte dengan pola OKOK)
       if (companyId === 0x1bc0 || companyId === 0xc01b || (len >= 11 && len <= 19)) {
         const hexStr = hexArr.join(' ');
-        logDebug(`OKOK ADV [0x${companyId.toString(16)}] (${len}B): ${hexStr}`);
+        logDebug(`OKOK ADV [0x${companyId.toString(16)}] (${event.rssi || '-'}dBm): ${hexStr}`);
 
-        // Berdasarkan sampel timbangan Anda: 1c 98 17 70 0a 01 25 28 29 47 cd ac 57
-        // Byte 0-1 (1c 98 = 7320 -> 73.20 kg atau dibagi 100)
-        // Byte 2-3 (17 70 = 6000 -> Impedansi 600.0 Ohm)
-        // Byte 4 (0a -> Flag status: bit stabil / unit kg)
         if (len >= 7) {
-          const rawWeightBE = dataView.getUint16(0, false); // Big Endian
-          const rawWeightLE = dataView.getUint16(0, true);  // Little Endian
+          const rawWeightBE = dataView.getUint16(0, false);
+          const rawWeightLE = dataView.getUint16(0, true);
           
           let weightKg = 0;
           if (rawWeightBE / 100 >= 10 && rawWeightBE / 100 <= 250) {
@@ -863,26 +943,42 @@
             weightKg = rawWeightLE / 100;
           }
 
-          // Impedansi pada byte 2-3 (dibagi 10 jika nilai > 1500, misal 0x1770 = 6000 -> 600 Ohm)
           let rawImp = dataView.getUint16(2, false);
           let impedanceOhm = rawImp > 1500 ? rawImp / 10 : rawImp;
           if (impedanceOhm < 100 || impedanceOhm > 1500) {
-            impedanceOhm = 0; // Timbangan masih proses menimbang atau memakai kaus kaki
+            impedanceOhm = 0;
           }
 
-          // Status stabil: impedansi sudah terbaca (> 100 Ohm)
-          const isLocked = impedanceOhm >= 150;
-
-          if (weightKg >= 5 && weightKg <= 250) {
+          if (weightKg >= 10 && weightKg <= 250) {
             document.getElementById('btStatusText').textContent = `Sinyal OKOK (${event.rssi || '-'} dBm)`;
-            calculateAndRender(weightKg, impedanceOhm, isLocked);
+
+            // Simpan 3 pembacaan berat terakhir untuk mendeteksi kestabilan
+            weightHistory.push(weightKg);
+            if (weightHistory.length > 3) weightHistory.shift();
+
+            const isWeightSteady = weightHistory.length === 3 &&
+              Math.abs(weightHistory[0] - weightHistory[1]) <= 0.1 &&
+              Math.abs(weightHistory[1] - weightHistory[2]) <= 0.1;
+
+            // Kunci hasil jika impedansi sudah terbaca ATAU berat sudah stabil 3x berturut-turut
+            const shouldLock = (impedanceOhm >= 150) || isWeightSteady;
+
+            calculateAndRender(weightKg, impedanceOhm, shouldLock);
+
+            if (shouldLock) {
+              isSessionLocked = true;
+              document.getElementById('weightHeroBox').classList.add('locked-state');
+              document.getElementById('lockStatusText').textContent = 'STATUS: HASIL TERKUNCI (TEKAN RESET UNTUK BERIKUTNYA)';
+              document.getElementById('lockStatusText').style.color = 'var(--neon-emerald)';
+              showToast(`Pengukuran terkunci: ${weightKg.toFixed(2)} kg!`);
+            }
           }
         }
       }
     });
   }
 
-  // 3. Kalkulasi Komposisi Tubuh (BIA), Usia Metabolik, 9 Tipe Tubuh & Fakta Sains
+  // 3. Kalkulasi Komposisi Tubuh (BIA)
   function calculateAndRender(weightKg, impedanceOhm, isLocked) {
     const nama = document.getElementById('userName').value.trim() || 'Pengunjung';
     const gender = document.getElementById('userGender').value;
@@ -951,7 +1047,9 @@
     const fatPenalty = Math.abs(bodyFat - idealFat) * 1.1;
     const bodyScore = Math.round(Math.max(45, Math.min(99, 100 - bmiPenalty - fatPenalty)));
 
-    document.getElementById('lockStatusText').textContent = isLocked ? 'STATUS: DATA TERKUNCI (STABIL)' : 'STATUS: MENGUKUR BERAT...';
+    if (!isLocked) {
+      document.getElementById('lockStatusText').textContent = 'STATUS: MENSTABILKAN BERAT...';
+    }
     document.getElementById('dispWeight').textContent = weightKg.toFixed(2);
     document.getElementById('dispImpedance').textContent = Math.round(impedanceOhm);
     document.getElementById('dispIdealWeight').textContent = idealWeight.toFixed(1);
@@ -1049,6 +1147,7 @@
     }
   }
 
+  // 4. Kirim Data ke Google Sheets (POST)
   async function sendToGoogleSheets(payload) {
     document.getElementById('dbStatusText').textContent = 'Menyimpan ke Cloud...';
     logDebug(`Mengirim data ${payload.nama} ke Google Sheets...`);
@@ -1062,9 +1161,9 @@
       });
 
       document.getElementById('dbStatusText').textContent = 'Tersinkronisasi';
-      logDebug(`Sukses tersimpan: ${payload.nama} | Skor: ${payload.bodyScore} | Usia Sel: ${payload.metabolicAge} Thn`);
-      showToast('Hasil analisis berhasil disimpan ke Google Sheets!');
-      setTimeout(fetchLeaderboard, 1500);
+      logDebug(`Sukses tersimpan: ${payload.nama} | Berat: ${payload.berat} kg | Usia Sel: ${payload.metabolicAge} Thn`);
+      showToast('Hasil berhasil disimpan ke Google Sheets!');
+      setTimeout(() => fetchLeaderboard(true), 1200);
     } catch (err) {
       document.getElementById('dbStatusText').textContent = 'Gagal Sinkronisasi';
       logDebug(`Error POST Sheets: ${err.message}`);
@@ -1072,15 +1171,25 @@
     }
   }
 
-  async function fetchLeaderboard() {
+  // 5. Ambil Data & Leaderboard Real-Time dari Google Sheets (GET)
+  async function fetchLeaderboard(isSilent = false) {
     const tbody = document.getElementById('leaderboardBody');
     try {
-      const response = await fetch(APPS_SCRIPT_URL);
+      const response = await fetch(`${APPS_SCRIPT_URL}?t=${Date.now()}`);
       const resData = await response.json();
 
       if (resData.status === 'success') {
-        document.getElementById('participantCounter').textContent = `Total: ${resData.totalParticipants} Data`;
-        if (resData.leaderboard.length === 0) {
+        const total = resData.totalParticipants || 0;
+        document.getElementById('participantCounter').textContent = `Total: ${total} Data`;
+
+        // Jika ada data baru masuk dari HP Android ke Google Sheets, beri notifikasi di layar Laptop
+        if (lastKnownTotalData !== -1 && total > lastKnownTotalData) {
+          logDebug(`[LIVE-SYNC] Data pengukuran baru diterima dari Cloud (Total: ${total} peserta).`);
+          showToast('Data peserta baru masuk ke papan peringkat!');
+        }
+        lastKnownTotalData = total;
+
+        if (!resData.leaderboard || resData.leaderboard.length === 0) {
           tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--text-secondary);">Belum ada data pengukuran.</td></tr>';
           return;
         }
@@ -1095,7 +1204,9 @@
         `).join('');
       }
     } catch (err) {
-      logDebug(`Info Leaderboard: ${err.message}`);
+      if (!isSilent) {
+        logDebug(`Info Leaderboard: ${err.message}`);
+      }
     }
   }
 
@@ -1108,12 +1219,18 @@
   });
 
   document.getElementById('btnSimulate').addEventListener('click', () => {
+    resetMeasurementSession();
     const simWeight = 58.0 + (Math.random() * 14);
     const simImpedance = Math.floor(430 + Math.random() * 110);
-    logDebug('Menjalankan simulasi sensor BIA...');
+    logDebug('Menjalankan simulasi sensor BIA (Auto-Lock aktif)...');
+    isSessionLocked = true;
+    document.getElementById('weightHeroBox').classList.add('locked-state');
+    document.getElementById('lockStatusText').textContent = 'STATUS: HASIL TERKUNCI (SIMULASI)';
+    document.getElementById('lockStatusText').style.color = 'var(--neon-emerald)';
     calculateAndRender(simWeight, simImpedance, true);
   });
 
+  // 6. Export Kartu Rapor PNG
   document.getElementById('btnDownloadCard').addEventListener('click', () => {
     if (!latestData) {
       showToast('Belum ada data pengukuran untuk dicetak menjadi kartu.', true);
