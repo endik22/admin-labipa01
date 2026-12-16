@@ -44,7 +44,6 @@
       margin: 0 auto;
     }
 
-    /* Header Futuristik */
     header {
       background: var(--bg-panel);
       backdrop-filter: blur(12px);
@@ -132,7 +131,6 @@
       box-shadow: 0 0 10px var(--neon-emerald);
     }
 
-    /* Main Grid Layout */
     .main-grid {
       display: grid;
       grid-template-columns: 350px 1fr;
@@ -168,7 +166,6 @@
       align-items: center;
     }
 
-    /* Form Controls */
     .form-group {
       margin-bottom: 14px;
     }
@@ -220,7 +217,6 @@
       height: 16px;
     }
 
-    /* Buttons */
     .btn {
       width: 100%;
       padding: 12px 16px;
@@ -269,7 +265,6 @@
       background: rgba(0, 240, 255, 0.16);
     }
 
-    /* Hero Scanner Display */
     .scanner-grid {
       display: grid;
       grid-template-columns: 1.2fr 1fr 1fr;
@@ -363,7 +358,6 @@
       text-shadow: 0 0 18px rgba(178, 102, 255, 0.5);
     }
 
-    /* 6 Metrics Cards */
     .metrics-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -412,7 +406,6 @@
       color: var(--neon-cyan);
     }
 
-    /* Dual Bottom Section: 9-Box Body Matrix + Fun Facts */
     .insights-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -441,7 +434,6 @@
       letter-spacing: 0.6px;
     }
 
-    /* 9-Box Matrix */
     .matrix-9 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -468,7 +460,6 @@
       transform: scale(1.03);
     }
 
-    /* Fun Facts List */
     .fact-list {
       list-style: none;
       display: flex;
@@ -486,7 +477,6 @@
       color: #DCE6F5;
     }
 
-    /* Leaderboard Table */
     .leaderboard-box {
       margin-top: 20px;
       background: rgba(6, 11, 20, 0.65);
@@ -550,7 +540,6 @@
       color: var(--neon-amber);
     }
 
-    /* Debug Console & Toast */
     .console-log {
       margin-top: 16px;
       background: #03060C;
@@ -560,7 +549,7 @@
       font-size: 0.76rem;
       padding: 10px 12px;
       border-radius: 10px;
-      max-height: 95px;
+      max-height: 115px;
       overflow-y: auto;
     }
 
@@ -581,7 +570,6 @@
 <body>
 
 <div class="container">
-  <!-- Header dengan Logo Yayasan Almaarif Singosari -->
   <header>
     <div class="brand-area">
       <img 
@@ -603,13 +591,12 @@
       </div>
       <div id="btStatusBadge" class="status-pill">
         <span class="dot"></span>
-        <span id="btStatusText">Timbangan Terputus</span>
+        <span id="btStatusText">Radar BLE Standby</span>
       </div>
     </div>
   </header>
 
   <div class="main-grid">
-    <!-- Panel Kiri: Input Identitas & Kontrol Koneksi -->
     <div class="panel">
       <div class="panel-title">
         <span>01 // Data Subjek</span>
@@ -631,13 +618,13 @@
         </div>
         <div class="form-group">
           <label for="userAge">Usia KTP (Tahun)</label>
-          <input type="number" id="userAge" min="6" max="100" value="25">
+          <input type="number" id="userAge" min="6" max="100" value="33">
         </div>
       </div>
 
       <div class="form-group">
         <label for="userHeight">Tinggi Badan (cm)</label>
-        <input type="number" id="userHeight" min="90" max="230" value="168">
+        <input type="number" id="userHeight" min="90" max="230" value="174">
       </div>
 
       <label class="checkbox-row">
@@ -645,8 +632,8 @@
         <span>Sinkronisasi otomatis ke Google Sheets saat berat stabil</span>
       </label>
 
-      <button id="btnConnectBT" class="btn btn-cyber">
-        Hubungkan Timbangan Bluetooth
+      <button id="btnScanBroadcast" class="btn btn-cyber">
+        Aktifkan Radar Timbangan (Mode OKOK)
       </button>
 
       <button id="btnSimulate" class="btn btn-outline">
@@ -663,7 +650,6 @@
 
       <div id="toastMsg" class="toast"></div>
 
-      <!-- Leaderboard Top 5 Real-Time -->
       <div class="leaderboard-box">
         <div class="lb-header">
           <h3>Top 5 Skor Bugar Hari Ini</h3>
@@ -687,14 +673,12 @@
       </div>
     </div>
 
-    <!-- Panel Kanan: Dashboard Telemetri & Hasil Analisis -->
     <div class="panel">
       <div class="panel-title">
         <span>02 // Telemetri Komposisi Tubuh</span>
-        <span style="font-size:0.75rem; color:var(--text-secondary);" id="lockStatusText">STATUS: MENUNGGU SENSOR</span>
+        <span style="font-size:0.75rem; color:var(--text-secondary);" id="lockStatusText">STATUS: MENUNGGU SINYAL TIMBANGAN</span>
       </div>
 
-      <!-- 3 Kartu Utama: Berat, Usia Metabolik, Skor Kesehatan -->
       <div class="scanner-grid">
         <div class="hero-box">
           <div class="hero-label">Berat Badan Terukur</div>
@@ -715,7 +699,6 @@
         </div>
       </div>
 
-      <!-- 6 Kartu Parameter BIA -->
       <div class="metrics-grid">
         <div class="m-card">
           <div class="m-title">Body Mass Index (BMI)</div>
@@ -754,7 +737,6 @@
         </div>
       </div>
 
-      <!-- Grid 9 Tipe Tubuh & Fakta Sains Unik -->
       <div class="insights-grid">
         <div class="sub-panel">
           <h3>Matriks 9 Tipe Tubuh (Body Type)</h3>
@@ -774,39 +756,27 @@
         <div class="sub-panel">
           <h3>Fakta Sains Tubuh Anda Hari Ini</h3>
           <ul class="fact-list" id="funFactsList">
-            <li>Naiklah ke atas timbangan tanpa alas kaki (menyentuh pelat sensor logam) untuk membaca sinyal Bioelectrical Impedance.</li>
-            <li>Sistem akan otomatis menghitung volume air tubuh, cadangan energi kalori, serta usia sel metabolik Anda.</li>
+            <li>Klik <strong>Aktifkan Radar Timbangan (Mode OKOK)</strong>, lalu naiklah ke timbangan tanpa alas kaki.</li>
+            <li>Timbangan OKOK memancarkan sinyal berat &amp; impedansi tanpa perlu pairing; radar web akan menangkapnya otomatis.</li>
           </ul>
         </div>
       </div>
 
-      <!-- Konsol Telemetri Raw Hex -->
       <div class="console-log" id="debugLog">
-        [SYS-INIT] Sistem Web Bluetooth &amp; Cloud Sync Apps Script aktif. Siap memindai perangkat timbangan...
+        [SYS-INIT] Radar BLE Broadcast &amp; Cloud Sync Apps Script siap. Pastikan flag chrome://flags/#enable-experimental-web-platform-features aktif.
       </div>
     </div>
   </div>
 </div>
 
-<!-- Canvas tersembunyi untuk export Kartu Rapor PNG -->
 <canvas id="exportCanvas" width="800" height="460" style="display:none;"></canvas>
 
 <script>
-  // URL Google Apps Script yang terhubung ke Spreadsheet Anda
   const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwI63fw-_9gPJe5vVbIPkQc2kOkHGDH0lvCGEcBRN6kQDCv0G4OjG2jIKyTdWMOd4pYNA/exec";
-
-  // Daftar UUID standar GATT & chipset timbangan umum (OKOK / Chipsea / Yunmai)
-  const KNOWN_SERVICES = [
-    0x181b, // Body Composition Service
-    0x181d, // Weight Scale Service
-    0xfff0, // Custom Service OKOK / Chipsea
-    0xffe0, // Custom Service HM-10 / Yunchen
-    '0000fff0-0000-1000-8000-00805f9b34fb',
-    '0000181b-0000-1000-8000-00805f9b34fb'
-  ];
 
   let latestData = null;
   let lastSavedSignature = "";
+  let bleScanInstance = null;
 
   function logDebug(msg) {
     const el = document.getElementById('debugLog');
@@ -819,126 +789,113 @@
     const toast = document.getElementById('toastMsg');
     toast.textContent = msg;
     toast.className = `toast show ${isError ? 'err' : 'ok'}`;
-    setTimeout(() => toast.classList.remove('show'), 4500);
+    setTimeout(() => toast.classList.remove('show'), 5500);
   }
 
-  // Muat Leaderboard saat halaman pertama kali dibuka
   window.addEventListener('DOMContentLoaded', () => {
     fetchLeaderboard();
   });
 
-  // 1. Koneksi Web Bluetooth
-  document.getElementById('btnConnectBT').addEventListener('click', async () => {
+  // 1. Mode Radar BLE Advertisement (Khusus Timbangan Broadcast OKOK / Company ID 0x1BC0)
+  document.getElementById('btnScanBroadcast').addEventListener('click', async () => {
     if (!navigator.bluetooth) {
-      showToast('Browser tidak mendukung Web Bluetooth. Gunakan Google Chrome atau Microsoft Edge.', true);
+      showToast('Browser tidak mendukung Web Bluetooth. Gunakan Chrome/Edge.', true);
+      return;
+    }
+
+    if (!navigator.bluetooth.requestLEScan) {
+      showToast('Aktifkan dulu flag: chrome://flags/#enable-experimental-web-platform-features di Chrome lalu Relaunch!', true);
+      logDebug('ERROR: requestLEScan belum aktif. Buka chrome://flags/#enable-experimental-web-platform-features -> Enabled.');
       return;
     }
 
     try {
-      logDebug('Memindai perangkat timbangan Bluetooth...');
-      const device = await navigator.bluetooth.requestDevice({
-        acceptAllDevices: true,
-        optionalServices: KNOWN_SERVICES
+      if (bleScanInstance && bleScanInstance.active) {
+        bleScanInstance.stop();
+      }
+
+      logDebug('Mengaktifkan Radar BLE Advertisement (menangkap siaran OKOK tanpa pairing)...');
+      bleScanInstance = await navigator.bluetooth.requestLEScan({
+        acceptAllAdvertisements: true
       });
 
-      logDebug(`Perangkat ditemukan: ${device.name || 'Smart BLE Scale'}`);
-      device.addEventListener('gattserverdisconnected', () => {
-        document.getElementById('btStatusBadge').classList.remove('active');
-        document.getElementById('btStatusText').textContent = 'Timbangan Terputus';
-        logDebug('Koneksi timbangan terputus.');
-      });
-
-      const server = await device.gatt.connect();
       document.getElementById('btStatusBadge').classList.add('active');
-      document.getElementById('btStatusText').textContent = `Terhubung: ${device.name || 'BLE Scale'}`;
-      logDebug('GATT Server terhubung. Membaca layanan sensor...');
+      document.getElementById('btStatusText').textContent = 'Radar BLE Aktif (Scanning)';
+      showToast('Radar aktif! Silakan naik ke atas timbangan tanpa alas kaki.');
 
-      const services = await server.getPrimaryServices();
-      let foundNotify = false;
-
-      for (const service of services) {
-        const chars = await service.getCharacteristics();
-        for (const char of chars) {
-          if (char.properties.notify || char.properties.indicate) {
-            await char.startNotifications();
-            char.addEventListener('characteristicvaluechanged', parseScaleData);
-            logDebug(`Mendengarkan sensor pada UUID: ${char.uuid}`);
-            foundNotify = true;
-          }
-        }
-      }
-
-      if (foundNotify) {
-        showToast('Timbangan terhubung! Silakan naik tanpa alas kaki.');
-      } else {
-        logDebug('Peringatan: Characteristic notify tidak ditemukan pada perangkat ini.');
-      }
+      navigator.bluetooth.addEventListener('advertisementreceived', handleAdvertisementPacket);
     } catch (err) {
-      logDebug(`Bluetooth Error: ${err.message}`);
-      showToast(`Gagal terhubung: ${err.message}`, true);
+      logDebug(`Gagal memulai Radar BLE: ${err.message}`);
+      showToast(`Error Radar: ${err.message}`, true);
     }
   });
 
-  // 2. Parsing Byte Data Mentah dari Timbangan
-  function parseScaleData(event) {
-    const dv = event.target.value;
-    const len = dv.byteLength;
-    let hexList = [];
-    for (let i = 0; i < len; i++) {
-      hexList.push(dv.getUint8(i).toString(16).padStart(2, '0'));
-    }
-    logDebug(`HEX (${len}B): ${hexList.join(' ')}`);
+  // 2. Decoder Paket Siaran Manufacturer Data OKOK (Company ID 0x1BC0 / 7104)
+  function handleAdvertisementPacket(event) {
+    if (!event.manufacturerData) return;
 
-    let weightKg = 0;
-    let impedanceOhm = 0;
-    let isLocked = false;
-
-    // Protokol Standar GATT Body Composition (0x2A9C)
-    if (len >= 13 && (dv.getUint8(0) === 0x02 || dv.getUint8(0) === 0x00)) {
-      weightKg = dv.getUint16(11, true) * 0.005;
-      impedanceOhm = dv.getUint16(9, true) * 0.1;
-      isLocked = impedanceOhm > 0;
-    } 
-    // Protokol Custom OKOK / Chipsea / Yunmai
-    else if (len >= 6) {
-      const wBE = dv.getUint16(2, false) / 100;
-      const wLE = dv.getUint16(1, true) / 200;
-      const wStd = dv.getUint16(1, true) / 100;
-
-      if (wBE >= 10 && wBE <= 250) {
-        weightKg = wBE;
-        if (len >= 8) impedanceOhm = dv.getUint16(6, false);
-      } else if (wLE >= 10 && wLE <= 250) {
-        weightKg = wLE;
-        if (len >= 6) impedanceOhm = dv.getUint16(4, true);
-      } else if (wStd >= 10 && wStd <= 250) {
-        weightKg = wStd;
+    event.manufacturerData.forEach((dataView, companyId) => {
+      const len = dataView.byteLength;
+      let hexArr = [];
+      for (let i = 0; i < len; i++) {
+        hexArr.push(dataView.getUint8(i).toString(16).padStart(2, '0'));
       }
-      isLocked = (impedanceOhm >= 150 && impedanceOhm <= 1500);
-    }
 
-    if (weightKg >= 5 && weightKg <= 250) {
-      calculateAndRender(weightKg, impedanceOhm, isLocked);
-    }
+      // Filter paket khusus timbangan OKOK (Company ID 0x1bc0 = 7104, atau panjang 13 byte dengan pola OKOK)
+      if (companyId === 0x1bc0 || companyId === 0xc01b || (len >= 11 && len <= 19)) {
+        const hexStr = hexArr.join(' ');
+        logDebug(`OKOK ADV [0x${companyId.toString(16)}] (${len}B): ${hexStr}`);
+
+        // Berdasarkan sampel timbangan Anda: 1c 98 17 70 0a 01 25 28 29 47 cd ac 57
+        // Byte 0-1 (1c 98 = 7320 -> 73.20 kg atau dibagi 100)
+        // Byte 2-3 (17 70 = 6000 -> Impedansi 600.0 Ohm)
+        // Byte 4 (0a -> Flag status: bit stabil / unit kg)
+        if (len >= 7) {
+          const rawWeightBE = dataView.getUint16(0, false); // Big Endian
+          const rawWeightLE = dataView.getUint16(0, true);  // Little Endian
+          
+          let weightKg = 0;
+          if (rawWeightBE / 100 >= 10 && rawWeightBE / 100 <= 250) {
+            weightKg = rawWeightBE / 100;
+          } else if (rawWeightBE / 10 >= 10 && rawWeightBE / 10 <= 250) {
+            weightKg = rawWeightBE / 10;
+          } else if (rawWeightLE / 100 >= 10 && rawWeightLE / 100 <= 250) {
+            weightKg = rawWeightLE / 100;
+          }
+
+          // Impedansi pada byte 2-3 (dibagi 10 jika nilai > 1500, misal 0x1770 = 6000 -> 600 Ohm)
+          let rawImp = dataView.getUint16(2, false);
+          let impedanceOhm = rawImp > 1500 ? rawImp / 10 : rawImp;
+          if (impedanceOhm < 100 || impedanceOhm > 1500) {
+            impedanceOhm = 0; // Timbangan masih proses menimbang atau memakai kaus kaki
+          }
+
+          // Status stabil: impedansi sudah terbaca (> 100 Ohm)
+          const isLocked = impedanceOhm >= 150;
+
+          if (weightKg >= 5 && weightKg <= 250) {
+            document.getElementById('btStatusText').textContent = `Sinyal OKOK (${event.rssi || '-'} dBm)`;
+            calculateAndRender(weightKg, impedanceOhm, isLocked);
+          }
+        }
+      }
+    });
   }
 
   // 3. Kalkulasi Komposisi Tubuh (BIA), Usia Metabolik, 9 Tipe Tubuh & Fakta Sains
   function calculateAndRender(weightKg, impedanceOhm, isLocked) {
     const nama = document.getElementById('userName').value.trim() || 'Pengunjung';
-    const gender = document.getElementById('userGender').value; // 'L' atau 'P'
+    const gender = document.getElementById('userGender').value;
     const age = parseInt(document.getElementById('userAge').value) || 25;
     const heightCm = parseFloat(document.getElementById('userHeight').value) || 168;
     const heightM = heightCm / 100;
 
-    // A. BMI
     const bmi = weightKg / (heightM * heightM);
 
-    // B. BMR (Mifflin-St Jeor)
     const bmr = gender === 'L'
       ? (10 * weightKg) + (6.25 * heightCm) - (5 * age) + 5
       : (10 * weightKg) + (6.25 * heightCm) - (5 * age) - 161;
 
-    // C. Body Fat % (BIA Impedansi vs Fallback Deurenberg)
     let bodyFat = 0;
     if (impedanceOhm > 100 && impedanceOhm < 1500) {
       const impIndex = (heightCm * heightCm) / impedanceOhm;
@@ -953,20 +910,17 @@
     }
     bodyFat = Math.min(Math.max(bodyFat, 4.0), 60.0);
 
-    // D. Massa Otot, Kadar Air & Lemak Visceral
     const leanMass = weightKg * (1 - (bodyFat / 100));
     const muscleMass = leanMass * (gender === 'L' ? 0.76 : 0.72);
     const waterPercent = (leanMass * 0.73 / weightKg) * 100;
     const visceralFat = Math.max(1, Math.min(30, Math.round((bmi - 16) * 0.7 + (bodyFat * 0.12))));
 
-    // E. Berat Ideal & Kontrol Berat (Broca Modifikasi)
     const brocaBase = heightCm - 100;
     const idealWeight = gender === 'L'
       ? brocaBase - (brocaBase * 0.10)
       : brocaBase - (brocaBase * 0.15);
     const weightControl = idealWeight - weightKg;
 
-    // F. Usia Metabolik (Metabolic Age)
     const standardBmrForAge = gender === 'L'
       ? (10 * idealWeight) + (6.25 * heightCm) - (5 * age) + 5
       : (10 * idealWeight) + (6.25 * heightCm) - (5 * age) - 161;
@@ -975,7 +929,6 @@
     let metabolicAge = Math.round(age + (fatDeviation * 0.65) + ((standardBmrForAge - bmr) / 35));
     metabolicAge = Math.max(15, Math.min(85, metabolicAge));
 
-    // G. Klasifikasi 9 Tipe Tubuh
     const muscleRatio = muscleMass / weightKg;
     const idealMuscleRatio = gender === 'L' ? 0.42 : 0.36;
     let bodyType = "Standar / Seimbang";
@@ -994,13 +947,11 @@
       else bodyType = "Gemuk Berotot";
     }
 
-    // H. Skor Kesehatan Tubuh (0 - 100)
     const bmiPenalty = Math.abs(bmi - 21.5) * 1.8;
     const fatPenalty = Math.abs(bodyFat - idealFat) * 1.1;
     const bodyScore = Math.round(Math.max(45, Math.min(99, 100 - bmiPenalty - fatPenalty)));
 
-    // Render ke UI
-    document.getElementById('lockStatusText').textContent = isLocked ? 'STATUS: DATA TERKUNCI (STABIL)' : 'STATUS: MENGUKUR...';
+    document.getElementById('lockStatusText').textContent = isLocked ? 'STATUS: DATA TERKUNCI (STABIL)' : 'STATUS: MENGUKUR BERAT...';
     document.getElementById('dispWeight').textContent = weightKg.toFixed(2);
     document.getElementById('dispImpedance').textContent = Math.round(impedanceOhm);
     document.getElementById('dispIdealWeight').textContent = idealWeight.toFixed(1);
@@ -1037,12 +988,10 @@
     document.getElementById('valVisceral').textContent = visceralFat;
     document.getElementById('catVisceral').textContent = visceralFat <= 9 ? 'Normal' : (visceralFat <= 14 ? 'Waspada' : 'Tinggi');
 
-    // Sorot Matriks 9 Tipe Tubuh
     document.querySelectorAll('.matrix-cell').forEach(cell => {
       cell.classList.toggle('active-type', cell.dataset.type === bodyType);
     });
 
-    // Update Fakta Sains Unik
     const dailyWater = ((weightKg * 33) / 1000).toFixed(1);
     const fatEnergy = Math.round((weightKg * (bodyFat / 100)) * 7700).toLocaleString('id-ID');
     const ledHours = Math.round(((weightKg * (bodyFat / 100)) * 7700 * 1.16) / 10).toLocaleString('id-ID');
@@ -1053,7 +1002,6 @@
       <li><strong>Tipe Tubuh Dominan:</strong> Struktur komposisi Anda terklasifikasi dalam kategori <strong>${bodyType}</strong> dengan skor kebugaran <strong>${bodyScore}/100</strong>.</li>
     `;
 
-    // Simpan objek lengkap (17 parameter sesuai Google Sheets)
     latestData = {
       nama: nama,
       gender: gender,
@@ -1073,7 +1021,6 @@
       bodyScore: bodyScore
     };
 
-    // Sinkronisasi otomatis ke Google Sheets saat data stabil
     const signature = `${latestData.nama}-${latestData.berat}-${latestData.impedansi}`;
     if (isLocked && document.getElementById('autoSyncSheets').checked && signature !== lastSavedSignature) {
       lastSavedSignature = signature;
@@ -1102,7 +1049,6 @@
     }
   }
 
-  // 4. Kirim Data ke Google Apps Script (POST)
   async function sendToGoogleSheets(payload) {
     document.getElementById('dbStatusText').textContent = 'Menyimpan ke Cloud...';
     logDebug(`Mengirim data ${payload.nama} ke Google Sheets...`);
@@ -1118,8 +1064,6 @@
       document.getElementById('dbStatusText').textContent = 'Tersinkronisasi';
       logDebug(`Sukses tersimpan: ${payload.nama} | Skor: ${payload.bodyScore} | Usia Sel: ${payload.metabolicAge} Thn`);
       showToast('Hasil analisis berhasil disimpan ke Google Sheets!');
-
-      // Perbarui leaderboard setelah 1.5 detik agar baris baru terbaca
       setTimeout(fetchLeaderboard, 1500);
     } catch (err) {
       document.getElementById('dbStatusText').textContent = 'Gagal Sinkronisasi';
@@ -1128,7 +1072,6 @@
     }
   }
 
-  // 5. Ambil Top 5 Leaderboard dari Google Sheets (GET)
   async function fetchLeaderboard() {
     const tbody = document.getElementById('leaderboardBody');
     try {
@@ -1156,7 +1099,6 @@
     }
   }
 
-  // Tombol Simpan Manual
   document.getElementById('btnManualSave').addEventListener('click', () => {
     if (!latestData) {
       showToast('Lakukan pengukuran atau simulasi terlebih dahulu.', true);
@@ -1165,7 +1107,6 @@
     sendToGoogleSheets(latestData);
   });
 
-  // Tombol Simulasi
   document.getElementById('btnSimulate').addEventListener('click', () => {
     const simWeight = 58.0 + (Math.random() * 14);
     const simImpedance = Math.floor(430 + Math.random() * 110);
@@ -1173,7 +1114,6 @@
     calculateAndRender(simWeight, simImpedance, true);
   });
 
-  // 6. Export Kartu Rapor Hasil (PNG) untuk Audiens
   document.getElementById('btnDownloadCard').addEventListener('click', () => {
     if (!latestData) {
       showToast('Belum ada data pengukuran untuk dicetak menjadi kartu.', true);
@@ -1183,16 +1123,13 @@
     const canvas = document.getElementById('exportCanvas');
     const ctx = canvas.getContext('2d');
 
-    // Background Futuristik Gelap
     ctx.fillStyle = '#060B14';
     ctx.fillRect(0, 0, 800, 460);
 
-    // Border Neon
     ctx.strokeStyle = '#00F0FF';
     ctx.lineWidth = 3;
     ctx.strokeRect(14, 14, 772, 432);
 
-    // Header
     ctx.fillStyle = '#00F0FF';
     ctx.font = 'bold 22px Segoe UI, sans-serif';
     ctx.fillText('BIO-SCANNER PRO // HASIL ANALISIS KOMPOSISI TUBUH', 36, 56);
@@ -1201,7 +1138,6 @@
     ctx.font = '15px Segoe UI, sans-serif';
     ctx.fillText(`Subjek: ${latestData.nama} (${latestData.gender === 'L' ? 'Laki-laki' : 'Perempuan'}, ${latestData.usia} Thn, ${latestData.tinggi} cm)`, 36, 84);
 
-    // Garis Pemisah
     ctx.strokeStyle = 'rgba(0, 240, 255, 0.3)';
     ctx.lineWidth = 1;
     ctx.beginPath();
@@ -1209,7 +1145,6 @@
     ctx.lineTo(764, 102);
     ctx.stroke();
 
-    // 3 Kotak Utama
     const boxes = [
       { label: 'BERAT BADAN', val: `${latestData.berat} kg`, color: '#FFFFFF', x: 36 },
       { label: 'USIA METABOLIK', val: `${latestData.metabolicAge} Tahun`, color: '#00FFA3', x: 288 },
@@ -1232,7 +1167,6 @@
       ctx.fillText(b.val, b.x + 16, 194);
     });
 
-    // Detail Parameter
     ctx.fillStyle = '#F0F6FC';
     ctx.font = '17px Segoe UI, sans-serif';
     ctx.fillText(`• BMI: ${latestData.bmi} (${getBmiLabel(latestData.bmi)})`, 36, 262);
@@ -1243,7 +1177,6 @@
     ctx.fillText(`• Metabolisme Basal (BMR): ${latestData.bmr} kkal`, 420, 296);
     ctx.fillText(`• Tipe Tubuh: ${latestData.bodyType}`, 420, 330);
 
-    // Footer Kartu
     ctx.fillStyle = 'rgba(0, 255, 163, 0.12)';
     ctx.fillRect(36, 366, 728, 52);
     ctx.fillStyle = '#00FFA3';
